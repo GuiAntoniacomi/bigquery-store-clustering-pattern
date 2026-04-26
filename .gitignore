@@ -20,4 +20,5 @@ Thumbs.db
 
 # Generated
 mock_data/
+tests/_generated_mock/
 *.log
