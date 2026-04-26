@@ -1,0 +1,32 @@
+name: sql-lint
+
+on:
+  pull_request:
+    paths:
+      - "sql/**"
+      - "pyproject.toml"
+  push:
+    branches: [main, master]
+
+jobs:
+  sqlfluff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install sqlfluff
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint SQL (BigQuery dialect)
+        # sqlfluff config lives in pyproject.toml under [tool.sqlfluff.*].
+        # The lint catches obvious BigQuery-syntax mistakes, indentation
+        # drift, and inconsistent capitalization.
+        run: sqlfluff lint sql/ --dialect bigquery

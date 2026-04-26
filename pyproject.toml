@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bigquery-store-clustering-pattern"
+version = "1.0.0"
+description = "Pattern repo for multi-country store health scoring and clustering in BigQuery."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Guilherme Antoniacomi" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+    "duckdb>=1.0",
+    "sqlfluff>=3.0",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+
+[tool.sqlfluff.core]
+dialect = "bigquery"
+templater = "raw"
+sql_file_exts = ".sql"
+# ST07: USING is fine (concise for joins on shared keys).
+# RF02: unqualified refs in single-table subqueries are unambiguous.
+exclude_rules = "ST07,RF02"
+
+[tool.sqlfluff.indentation]
+indent_unit = "space"
+indented_joins = false
